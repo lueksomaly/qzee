@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: qzee
+  datasource:
+    # Stage environment uses real DB; prefer env vars or secrets manager
+    url: ${QZEE_DATASOURCE_URL:jdbc:postgresql://localhost:5432/qzee_stage}
+    username: ${QZEE_DATASOURCE_USERNAME:qzee}
+    password: ${QZEE_DATASOURCE_PASSWORD:change_me}
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    root: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+

@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: qzee
+  datasource:
+    url: jdbc:postgresql://localhost:5432/qzee
+    driver-class-name: org.postgresql.Driver
+    username: postgres
+    password: lueksomaly
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8080
